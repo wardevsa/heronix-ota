@@ -1,0 +1,15 @@
+diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
+index 41c277a7..b16ad5f4 100644
+--- a/kernel/cgroup/cgroup.c
++++ b/kernel/cgroup/cgroup.c
+@@ -1636,6 +1636,10 @@ static int parse_cgroupfs_options(char *data, struct cgroup_sb_opts *opts)
+ 			opts->flags |= CGRP_ROOT_NOPREFIX;
+ 			continue;
+ 		}
++		if (!strcmp(token, "cpuset_v2_mode")) {
++			/* s7port: Android 17 passes this (4.17+); v1 cpuset semantics are kept */
++			continue;
++		}
+ 		if (!strcmp(token, "clone_children")) {
+ 			opts->cpuset_clone_children = true;
+ 			continue;
